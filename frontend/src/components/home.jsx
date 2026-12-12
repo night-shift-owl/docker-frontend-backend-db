@@ -18,6 +18,7 @@ const API_URL = process.env.REACT_APP_API_URL;
 const Home = () => {
   const [todos, setTodos] = useState([]);
   const [modalOpen, setModalOpen] = useState(false);
+  const remainingTodos = todos.filter((todo) => !todo.is_complete).length;
   useEffect(() => {
     const getData = async () => {
       getTodos();
@@ -57,9 +58,10 @@ const Home = () => {
 
   return (
     <>
-      <Card>
+        <Card>
         <CardBody>
           <CardTitle tag="h1">Todos</CardTitle>
+          <p>{remainingTodos} left</p>
           <ListGroup>
             {todos.map((todo) => {
               return (
